@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="UTF-8">
+<meta name="google" content="notranslate">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng màu cho Visual Fanpage</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --white:#ffffff;
+  --gray-bg:#f2f5f7;
+  --gray-line:#e2e8ec;
+  --teal:#20c5a6;       /* xanh ngọc */
+  --mint:#8debd3;       /* xanh ngọc nhạt */
+  --sky:#5bb8e8;        /* xanh biển */
+  --pastel:#bfe6fa;     /* xanh biển pastel */
+  --red:#ee4b5e;        /* đỏ nhấn */
+  --ink:#2c3e46;        /* chữ - slate, không navy */
+  --muted:#6a7b84;
+  --grad:linear-gradient(120deg,#8debd3 0%,#aee0f0 45%,#bfe6fa 100%);
+  --radius:18px;
+  --shadow:0 14px 40px -18px rgba(44,62,70,.30);
+  --shadow-sm:0 6px 20px -10px rgba(44,62,70,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Montserrat',sans-serif;color:var(--ink);background:var(--white);font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
+h1,h2,h3{line-height:1.18;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:12.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);background:rgba(32,197,166,.12);padding:8px 16px;border-radius:999px}
+
+/* HERO */
+.hero{position:relative;overflow:hidden;background:var(--grad);padding:64px 0 70px;margin-bottom:18px}
+.hero svg.arcs{position:absolute;inset:0;width:100%;height:100%;opacity:.55}
+.hero .wrap{position:relative;z-index:2}
+.hero .eyebrow{color:#127a66;background:rgba(255,255,255,.55)}
+.hero h1{margin-top:20px;font-size:clamp(28px,4vw,44px);font-weight:900;color:var(--ink);max-width:20ch}
+.hero p{margin-top:16px;font-size:clamp(15px,1.6vw,18px);color:#2c4148;max-width:60ch;font-weight:500}
+
+section{padding:42px 0}
+.sec-head{margin-bottom:26px}
+.sec-num{font-size:13px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.sec-head h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin-top:8px}
+.sec-head p{margin-top:8px;color:var(--muted);font-weight:500;max-width:70ch}
+
+/* SWATCHES */
+.swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.sw{border:1px solid var(--gray-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);background:#fff;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.sw:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.sw .chip{height:118px;display:flex;align-items:flex-end;justify-content:flex-end;padding:12px}
+.sw .chip .role{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.85);color:var(--ink)}
+.sw .chip.darkrole .role{background:rgba(255,255,255,.92)}
+.sw .meta{padding:16px 16px 18px}
+.sw .nm{font-weight:800;font-size:15.5px}
+.sw .code{margin-top:8px;font-size:13px;font-weight:700;color:var(--ink);letter-spacing:.02em}
+.sw .rgb{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.sw .chip.bd{border-bottom:1px solid var(--gray-line)}
+
+/* GRADIENT */
+.grad-bar{height:120px;border-radius:var(--radius);background:var(--grad);box-shadow:var(--shadow-sm);border:1px solid var(--gray-line);display:flex;align-items:flex-end;padding:14px 18px;gap:10px}
+.grad-bar .tag{font-size:12px;font-weight:700;background:rgba(255,255,255,.8);padding:5px 12px;border-radius:999px;color:#127a66}
+.grad-note{margin-top:12px;color:var(--muted);font-size:14.5px;font-weight:500}
+
+/* RATIO */
+.ratio{display:flex;height:54px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow-sm);border:1px solid var(--gray-line)}
+.ratio span{display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:800;color:#fff;letter-spacing:.04em}
+.r-base{flex:60;background:#fff;color:var(--ink);border-right:1px solid var(--gray-line)}
+.r-bluegreen{flex:30;background:linear-gradient(120deg,var(--teal),var(--sky))}
+.r-red{flex:10;background:var(--red)}
+.guide{margin-top:22px;display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide .g{border:1px solid var(--gray-line);border-radius:14px;padding:18px 20px;background:var(--gray-bg)}
+.guide .g b{color:var(--ink)}
+.guide .g .dot{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:8px;vertical-align:middle}
+
+/* DO / DONT */
+.dd{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.dd .col{border:1px solid var(--gray-line);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm)}
+.dd .col h3{padding:18px 22px;font-size:17px;display:flex;align-items:center;gap:10px;color:#fff}
+.dd .do h3{background:var(--teal)}
+.dd .dont h3{background:var(--red)}
+.dd ul{list-style:none;padding:8px 22px 22px}
+.dd li{padding:12px 0 12px 26px;position:relative;border-bottom:1px solid var(--gray-line);font-size:15px}
+.dd li:last-child{border-bottom:none}
+.dd li::before{position:absolute;left:0;top:11px;font-weight:800}
+.dd .do li::before{content:"✓";color:var(--teal)}
+.dd .dont li::before{content:"✕";color:var(--red)}
+
+/* SAMPLE */
+.sample{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.post{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--gray-line)}
+.post .v{height:240px;position:relative;display:flex;flex-direction:column;justify-content:center;padding:30px;color:var(--ink)}
+.post.a .v{background:var(--grad);color:#fff}
+.post.a .v .k{color:#fff}
+.post.b .v{background:linear-gradient(135deg,#eef6f8,#fff)}
+.post .v .k{font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.post .v h4{font-size:24px;font-weight:900;margin-top:8px;max-width:14ch;line-height:1.15}
+.post .v .cta{margin-top:18px;align-self:flex-start;background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:9px 18px;border-radius:999px}
+.post.b .v .accent{height:6px;width:64px;background:var(--teal);border-radius:999px;margin-bottom:14px}
+.post .cap{background:#fff;padding:14px 18px;font-size:13px;color:var(--muted);font-weight:600}
+
+footer{margin-top:30px;background:var(--gray-bg);border-top:1px solid var(--gray-line);text-align:center;padding:34px 0;color:var(--muted);font-size:14px}
+footer b{color:var(--ink)}
+
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:999px;font-size:14px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+@media(max-width:860px){
+  .swatches{grid-template-columns:repeat(2,1fr)}
+  .guide,.dd,.sample{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="arcs" viewBox="0 0 1200 360" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+    <g fill="none" stroke="#ffffff" stroke-width="2">
+      <path d="M-100,400 A560,560 0 0 1 700,-120" opacity=".5"/>
+      <path d="M-60,420 A620,620 0 0 1 820,-120" opacity=".42"/>
+      <path d="M-20,440 A680,680 0 0 1 940,-120" opacity=".34"/>
+      <path d="M20,460 A740,740 0 0 1 1060,-120" opacity=".26"/>
+      <path d="M60,480 A800,800 0 0 1 1180,-120" opacity=".2"/>
+    </g>
+    <circle cx="1120" cy="300" r="220" fill="#bfe6fa" opacity=".55"/>
+  </svg>
+  <div class="wrap">
+    <span class="eyebrow">Quy chuẩn màu · Visual Fanpage</span>
+    <h1>Bảng màu cho Visual Fanpage</h1>
+    <p>Tông màu tươi sáng — trắng, xám nhạt, đỏ nhấn, xanh ngọc và xanh biển pastel. Áp dụng nhất quán cho mọi ấn phẩm Fanpage Chuyển đổi Văn bằng ngành Điều dưỡng tại Áo.</p>
+  </div>
+</header>
+
+<!-- 1. BẢNG MÀU -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01 · Bảng màu chính</div>
+      <h2>Hệ màu cốt lõi</h2>
+    </div>
+    <div class="swatches">
+      <div class="sw" data-hex="#FFFFFF">
+        <div class="chip bd darkrole" style="background:#ffffff"><span class="role">Nền chính</span></div>
+        <div class="meta"><div class="nm">Trắng</div><div class="code">#FFFFFF</div><div class="rgb">RGB 255, 255, 255</div></div>
+      </div>
+      <div class="sw" data-hex="#F2F5F7">
+        <div class="chip bd darkrole" style="background:#f2f5f7"><span class="role">Nền phụ</span></div>
+        <div class="meta"><div class="nm">Xám nhạt</div><div class="code">#F2F5F7</div><div class="rgb">RGB 242, 245, 247</div></div>
+      </div>
+      <div class="sw" data-hex="#20C5A6">
+        <div class="chip" style="background:#20c5a6"><span class="role">Nhấn</span></div>
+        <div class="meta"><div class="nm">Xanh ngọc</div><div class="code">#20C5A6</div><div class="rgb">RGB 32, 197, 166</div></div>
+      </div>
+      <div class="sw" data-hex="#8DEBD3">
+        <div class="chip darkrole" style="background:#8debd3"><span class="role">Phụ trợ</span></div>
+        <div class="meta"><div class="nm">Xanh ngọc nhạt (Mint)</div><div class="code">#8DEBD3</div><div class="rgb">RGB 141, 235, 211</div></div>
+      </div>
+      <div class="sw" data-hex="#5BB8E8">
+        <div class="chip" style="background:#5bb8e8"><span class="role">Nhấn</span></div>
+        <div class="meta"><div class="nm">Xanh biển</div><div class="code">#5BB8E8</div><div class="rgb">RGB 91, 184, 232</div></div>
+      </div>
+      <div class="sw" data-hex="#BFE6FA">
+        <div class="chip darkrole" style="background:#bfe6fa"><span class="role">Phụ trợ</span></div>
+        <div class="meta"><div class="nm">Xanh biển pastel</div><div class="code">#BFE6FA</div><div class="rgb">RGB 191, 230, 250</div></div>
+      </div>
+      <div class="sw" data-hex="#EE4B5E">
+        <div class="chip" style="background:#ee4b5e"><span class="role">Thương hiệu</span></div>
+        <div class="meta"><div class="nm">Đỏ</div><div class="code">#EE4B5E</div><div class="rgb">RGB 238, 75, 94</div></div>
+      </div>
+      <div class="sw" data-hex="#2C3E46">
+        <div class="chip" style="background:#2c3e46"><span class="role">Chữ</span></div>
+        <div class="meta"><div class="nm">Xám đậm (Slate)</div><div class="code">#2C3E46</div><div class="rgb">RGB 44, 62, 70</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 2. GRADIENT -->
+<section style="background:var(--gray-bg)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02 · Gradient chủ đạo</div>
+      <h2>Dải chuyển sắc đặc trưng</h2>
+      <p>Gradient từ Mint sang Xanh biển pastel — tạo cảm giác tươi sáng, sạch và dễ chịu. Dùng cho nền banner, mảng cover và post nhấn cảm xúc.</p>
+    </div>
+    <div class="grad-bar">
+      <span class="tag">#8DEBD3</span><span class="tag">→</span><span class="tag">#BFE6FA</span>
+    </div>
+    <p class="grad-note">CSS: <code>linear-gradient(120deg, #8DEBD3 0%, #AEE0F0 45%, #BFE6FA 100%)</code> — có thể phủ thêm các đường cong trắng mảnh (opacity thấp) để tạo chiều sâu như ảnh mẫu.</p>
+  </div>
+</section>
+
+<!-- 3. NGUYÊN TẮC -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03 · Nguyên tắc sử dụng</div>
+      <h2>Tỷ lệ màu 60 · 30 · 10</h2>
+      <p>Giữ thiết kế thoáng và tươi sáng: phần lớn là nền sáng, màu xanh tạo điểm nhấn, màu đỏ tạo nhận diện</p>
+    </div>
+    <div class="ratio">
+      <span class="r-base">60% · Trắng &amp; Xám nhạt</span>
+      <span class="r-bluegreen">30% · Xanh ngọc &amp; Xanh biển</span>
+      <span class="r-red">10% · Đỏ</span>
+    </div>
+    <div class="guide">
+      <div class="g"><span class="dot" style="background:var(--gray-bg);border:1px solid var(--gray-line)"></span><b>Nền (60%):</b> Trắng và xám nhạt làm chủ đạo — tạo khoảng thở, giữ visual sạch và dễ đọc trên mobile.</div>
+      <div class="g"><span class="dot" style="background:var(--teal)"></span><b>Nhấn (30%):</b> Xanh ngọc và xanh biển cho mảng nền, gradient, icon, line — tạo visual tươi sáng.</div>
+      <div class="g"><span class="dot" style="background:var(--red)"></span><b>Nhận diện (10%):</b> Đỏ nên dùng cho CTA, con số / điểm nhấn quan trọng. Không dùng đỏ làm nền lớn.</div>
+      <div class="g"><span class="dot" style="background:var(--ink)"></span><b>Chữ:</b> Xám đậm slate (#2C3E46) thay cho navy — đủ tương phản nhưng vẫn mềm, hợp tông sáng.</div>
+    </div>
+  </div>
+</section>
+
+<!-- 4. NÊN / KHÔNG NÊN -->
+<section style="background:var(--gray-bg)">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04 · Nên / Không nên</div>
+      <h2>Quy tắc giữ nhận diện</h2>
+    </div>
+    <div class="dd">
+      <div class="col do">
+        <h3>✓ Nên</h3>
+        <ul>
+          <li>Giữ nền sáng (trắng/xám nhạt) làm chủ đạo, nhiều khoảng thở.</li>
+          <li>Dùng gradient mint → pastel cho banner và post cảm xúc.</li>
+          <li>Đỏ dành riêng cho CTA và điểm nhấn quan trọng.</li>
+          <li>Chữ xám đậm slate để dễ đọc trên nền sáng.</li>
+          <li>Giữ chữ trên ảnh ≤ 25–30% để chuẩn mobile-first.</li>
+        </ul>
+      </div>
+      <div class="col dont">
+        <h3>✕ Không nên</h3>
+        <ul>
+          <li>Không dùng xanh navy / nền quá tối làm chủ đạo.</li>
+          <li>Không lạm dụng đỏ thành mảng nền lớn (gây gắt, mất tươi).</li>
+          <li>Không phối quá nhiều màu đậm cùng lúc — mất sự sạch sẽ.</li>
+          <li>Không dùng màu lệch tông (cam, tím, vàng nóng) ngoài hệ.</li>
+          <li>Không để chữ tối trên nền teal đậm gây khó đọc.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. VÍ DỤ ÁP DỤNG -->
+<section>
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05 · Ví dụ áp dụng</div>
+      <h2>Mẫu post minh hoạ</h2>
+      <p>Hai cách phối phổ biến: nền gradient cho post cảm xúc và nền sáng + line teal cho post thông tin.</p>
+    </div>
+    <div class="sample">
+      <figure class="post a">
+        <div class="v">
+          <span class="k">Post cảm xúc</span>
+          <h4>Nghề điều dưỡng của bạn xứng đáng được nâng tầm</h4>
+          <span class="cta">Tìm hiểu lộ trình</span>
+        </div>
+        <figcaption class="cap">Nền gradient mint → pastel · CTA đỏ nổi bật</figcaption>
+      </figure>
+      <figure class="post b">
+        <div class="v">
+          <span class="accent"></span>
+          <span class="k">Post thông tin</span>
+          <h4>Bằng Trung cấp đi lộ trình PA → PFA</h4>
+          <span class="cta">Nhắn tin tư vấn</span>
+        </div>
+        <figcaption class="cap">Nền sáng · line xanh ngọc · chữ slate · CTA đỏ</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <b>Bảng màu cho Visual Fanpage</b><br>
+    Chương trình Chuyển đổi Văn bằng ngành Điều dưỡng tại Áo · Phuong Nam Education
+  </div>
+</footer>
+
+<div class="toast" id="toast">Đã sao chép</div>
+<script>
+var toast=document.getElementById('toast');
+document.querySelectorAll('.sw').forEach(function(c){
+  c.addEventListener('click',function(){
+    var hex=c.dataset.hex;
+    navigator.clipboard&&navigator.clipboard.writeText(hex);
+    toast.textContent='Đã sao chép '+hex;
+    toast.classList.add('show');
+    clearTimeout(window._t);window._t=setTimeout(function(){toast.classList.remove('show')},1400);
+  });
+});
+</script>
+</body>
+</html>
